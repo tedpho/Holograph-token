@@ -3,10 +3,23 @@ HOLOGRAPH_LICENSE_HEADER
 pragma solidity 0.8.11;
 
 import "../abstract/Admin.sol";
+import "../abstract/Initializable.sol";
 
-contract HolographFactoryProxy is Admin {
+import "../interface/IInitializable.sol";
+
+contract HolographFactoryProxy is Admin, Initializable {
 
     constructor() Admin(false) {}
+
+    function init(bytes memory data) external override returns (bytes4) {
+        require(!_isInitialized(), "HOLOGRAPH: already initialized");
+        (address factory) = abi.decode(data, (address));
+        assembly {
+            sstore(precomputeslot('eip1967.Holograph.Bridge.factory'), factory)
+        }
+        _setInitialized();
+        return IInitializable.init.selector;
+    }
 
     function getFactory() external view returns (address factory) {
         // The slot hash has been precomputed for gas optimizaion
