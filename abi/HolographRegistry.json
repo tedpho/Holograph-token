@@ -5,6 +5,24 @@
         "type": "constructor"
     },
     {
+        "inputs": [
+            {
+                "internalType": "bytes32",
+                "name": "hash",
+                "type": "bytes32"
+            },
+            {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+            }
+        ],
+        "name": "factoryDeployedHash",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+    },
+    {
         "inputs": [],
         "name": "getAdmin",
         "outputs": [
@@ -20,12 +38,12 @@
     {
         "inputs": [
             {
-                "internalType": "uint256",
+                "internalType": "bytes32",
                 "name": "contractType",
-                "type": "uint256"
+                "type": "bytes32"
             }
         ],
-        "name": "getTypeAddress",
+        "name": "getContractTypeAddress",
         "outputs": [
             {
                 "internalType": "address",
@@ -39,20 +57,77 @@
     {
         "inputs": [
             {
-                "internalType": "bytes32",
-                "name": "contractType",
-                "type": "bytes32"
+                "internalType": "bytes",
+                "name": "data",
+                "type": "bytes"
             }
         ],
-        "name": "getTypeAddress",
+        "name": "init",
         "outputs": [
             {
-                "internalType": "address",
+                "internalType": "bytes4",
                 "name": "",
+                "type": "bytes4"
+            }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "address",
+                "name": "smartContract",
                 "type": "address"
             }
         ],
+        "name": "isHolographedContract",
+        "outputs": [
+            {
+                "internalType": "bool",
+                "name": "",
+                "type": "bool"
+            }
+        ],
         "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "bytes32",
+                "name": "hash",
+                "type": "bytes32"
+            }
+        ],
+        "name": "isHolographedHashDeployed",
+        "outputs": [
+            {
+                "internalType": "bool",
+                "name": "",
+                "type": "bool"
+            }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "address",
+                "name": "contractAddress",
+                "type": "address"
+            }
+        ],
+        "name": "referenceContractTypeAddress",
+        "outputs": [
+            {
+                "internalType": "bytes32",
+                "name": "",
+                "type": "bytes32"
+            }
+        ],
+        "stateMutability": "nonpayable",
         "type": "function"
     },
     {
@@ -71,9 +146,9 @@
     {
         "inputs": [
             {
-                "internalType": "uint256",
+                "internalType": "bytes32",
                 "name": "contractType",
-                "type": "uint256"
+                "type": "bytes32"
             },
             {
                 "internalType": "address",
@@ -81,7 +156,25 @@
                 "type": "address"
             }
         ],
-        "name": "setTypeAddress",
+        "name": "setContractTypeAddress",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "bytes32[]",
+                "name": "hashes",
+                "type": "bytes32[]"
+            },
+            {
+                "internalType": "bool[]",
+                "name": "reserved",
+                "type": "bool[]"
+            }
+        ],
+        "name": "updateReservedContractTypes",
         "outputs": [],
         "stateMutability": "nonpayable",
         "type": "function"

@@ -23,15 +23,41 @@
     },
     {
         "inputs": [],
-        "name": "getSecureStorage",
+        "name": "getHolographEnforcer",
         "outputs": [
             {
-                "internalType": "address",
+                "internalType": "address payable",
                 "name": "",
                 "type": "address"
             }
         ],
-        "stateMutability": "pure",
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "inputs": [],
+        "name": "getOriginChain",
+        "outputs": [
+            {
+                "internalType": "uint32",
+                "name": "originChain",
+                "type": "uint32"
+            }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "inputs": [],
+        "name": "getSecureStorage",
+        "outputs": [
+            {
+                "internalType": "address",
+                "name": "secureStorage",
+                "type": "address"
+            }
+        ],
+        "stateMutability": "view",
         "type": "function"
     },
     {
@@ -40,11 +66,30 @@
         "outputs": [
             {
                 "internalType": "address payable",
-                "name": "",
+                "name": "sourceContract",
                 "type": "address"
             }
         ],
-        "stateMutability": "pure",
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "inputs": [
+            {
+                "internalType": "bytes",
+                "name": "data",
+                "type": "bytes"
+            }
+        ],
+        "name": "init",
+        "outputs": [
+            {
+                "internalType": "bytes4",
+                "name": "",
+                "type": "bytes4"
+            }
+        ],
+        "stateMutability": "nonpayable",
         "type": "function"
     },
     {
