@@ -46,6 +46,42 @@ const func: DeployFunction = async function (hre1: HardhatRuntimeEnvironment) {
     holographRegistryProxy.address
   );
 
+  const futureGenericAddress = await genesisDeriveFutureAddress(
+    hre,
+    salt,
+    'HolographGeneric',
+    generateInitCode(
+      ['uint256', 'bool', 'bytes'],
+      [
+        ConfigureEvents([]), // eventConfig
+        true, // skipInit
+        '0x', // initCode
+      ]
+    )
+  );
+  hre.deployments.log('the future "HolographGeneric" address is', futureGenericAddress);
+
+  const genericHash = '0x' + web3.utils.asciiToHex('HolographGeneric').substring(2).padStart(64, '0');
+  if ((await holographRegistry.getContractTypeAddress(genericHash)) != futureGenericAddress) {
+    const genericTx = await holographRegistry
+      .setContractTypeAddress(genericHash, futureGenericAddress, {
+        ...(await txParams({
+          hre,
+          from: deployer,
+          to: holographRegistry,
+          data: holographRegistry.populateTransaction.setContractTypeAddress(genericHash, futureGenericAddress),
+        })),
+      })
+      .catch(error);
+    hre.deployments.log('Transaction hash:', genericTx.hash);
+    await genericTx.wait();
+    hre.deployments.log(
+      `Registered "HolographGeneric" to: ${await holographRegistry.getContractTypeAddress(genericHash)}`
+    );
+  } else {
+    hre.deployments.log('"HolographGeneric" is already registered');
+  }
+
   const futureErc721Address = await genesisDeriveFutureAddress(
     hre,
     salt,
@@ -185,4 +221,11 @@ const func: DeployFunction = async function (hre1: HardhatRuntimeEnvironment) {
 
 export default func;
 func.tags = ['RegisterTemplates'];
-func.dependencies = ['HolographGenesis', 'DeploySources', 'DeployERC20', 'DeployERC721', 'DeployERC1155'];
+func.dependencies = [
+  'HolographGenesis',
+  'DeploySources',
+  'DeployGeneric',
+  'DeployERC20',
+  'DeployERC721',
+  'DeployERC1155',
+];
